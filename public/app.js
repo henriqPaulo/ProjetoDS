@@ -1,0 +1,99 @@
+const lista = document.getElementById('lista');
+
+function formatarTelefone(telefone) {
+    const ddd = telefone.slice(0, 2);
+    const parte1 = telefone.slice(2, 7);
+    const parte2 = telefone.slice(7, 11);
+    return `(${ddd}) ${parte1}-${parte2}`;
+}
+
+function formatarData(data) {
+    const partes = data.split('-');
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+async function carregarContatos() {
+    const response = await fetch('/api/contatos');
+    const contatos = await response.json();
+    
+    lista.textContent = '';
+    contatos.forEach(contatos => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+        <td>${contatos.nome}</td>
+        <td>${contatos.email}</td>
+        <td>${formatarTelefone(contatos.telefone)}</td>
+        <td>${formatarData(contatos.data_nascimento)}</td>
+        `;
+        lista.appendChild(tr);
+    })        
+}
+
+carregarContatos();
+const botao = document.getElementById('botao-salvar');
+function mostrarErros(erros){
+    const campos = {
+        nome: document.getElementById('erro-nome'),
+        email: document.getElementById('erro-email'),
+        telefone: document.getElementById('erro-tel'),
+        data_nascimento: document.getElementById('erro-data')
+    }
+    const camposInput ={
+        nome: document.getElementById('nome'),
+        email: document.getElementById('email'),
+        telefone: document.getElementById('telefone'),
+        data_nascimento: document.getElementById('data_nascimento')
+    }
+
+    for(const [key, campo] of Object.entries(camposInput)){
+        if(erros[key]){
+            campos[key].textContent = erros[key];
+            campo.classList.add('invalido');
+        }else{
+            campo.classList.remove('invalido');
+            campos[key].textContent = '';
+        }
+    }
+}
+function limparErros(){
+    mostrarErros({})
+}
+
+const form = document.getElementById('form-contatos')
+form.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    try{
+        const dados = {
+            nome: document.getElementById('nome').value,
+            email: document.getElementById('email').value,
+            telefone: document.getElementById('telefone').value,
+            data_nascimento: document.getElementById('data_nascimento').value
+        }
+        botao.disabled = true;
+        botao.textContent = 'Salvando...';
+        limparErros();
+    
+        const response = await fetch('/api/contatos', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(dados)
+        });
+        const resultado = await response.json()
+        if (response.ok) {
+            form.reset();
+            document.getElementById('mensagem').textContent = 'Sucesso ao salvar contato!';
+            document.getElementById('mensagem').className = 'mensagem sucesso';
+            limparErros();
+            await carregarContatos();
+        } else {
+            document.getElementById('mensagem').textContent = 'Erro ao salvar contato';
+            document.getElementById('mensagem').className = 'mensagem falha';
+            mostrarErros(resultado.erros);
+        }
+    }catch(erro){
+        console.error(erro);
+    }finally{
+        botao.disabled = false;
+        botao.textContent = 'Salvar';
+    }
+})
