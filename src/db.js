@@ -11,8 +11,10 @@ db.exec(`
         Create table if not exists contatos (
             id integer primary key autoincrement,
             nome text not null,
+            cpf text not null,
             email text not null unique,
             telefone text not null,
+            cidade text not null,
             data_nascimento text not null,
             criado_em text not null default('now')
         );

@@ -15,17 +15,16 @@ router.post('/', (req, res) => {
         return res.status(400).json({mensagem: 'Dados inválidos.', erros})
     }
     
-    const {nome, email, telefone, data_nascimento} = dados
+    const {nome, cpf, email, telefone, cidade, data_nascimento} = dados
     
     try{
         const resultado = db
-        .prepare('INSERT INTO contatos (nome, email, telefone, data_nascimento) VALUES (?, ?, ?, ?)')
-        .run(nome, email, telefone, data_nascimento);
+        .prepare('INSERT INTO contatos (nome, cpf, email, telefone, cidade, data_nascimento) VALUES (?, ?, ?, ?, ?, ?)')
+        .run(nome, cpf, email, telefone, cidade, data_nascimento);
     
         resultado.lastInsertRowid
     
-        res.status(201).json({mensagem: "Tudo ok"})
-        res.json({status: 201})
+        res.status(201).json({mensagem: "Tudo ok", id: resultado.lastInsertRowid})
     }catch(erro){
         console.error(erro)
         res.status(500).json({mensagem: "Erro interno ao salvar o contato"})
@@ -34,7 +33,7 @@ router.post('/', (req, res) => {
 })
 
 router.get('/', (req, res) => {
-    const contatos = db.prepare('SELECT nome, email, telefone, data_nascimento FROM contatos ORDER BY nome').all()
+    const contatos = db.prepare('SELECT nome, cpf, email, telefone, cidade, data_nascimento FROM contatos ORDER BY nome').all()
     res.json(contatos)
 })
 

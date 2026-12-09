@@ -15,7 +15,7 @@ app.use((err, req, res, next) => {
         })
     }
 
-    next(err)
+    return next(err)
 })
 
 const contatosRouter = require('./routes/contatos')

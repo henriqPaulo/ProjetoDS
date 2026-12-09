@@ -12,6 +12,10 @@ function formatarData(data) {
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
 
+function formatarCpf(cpf){
+    return cpf.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4')
+}
+
 async function carregarContatos() {
     const response = await fetch('/api/contatos');
     const contatos = await response.json();
@@ -21,8 +25,10 @@ async function carregarContatos() {
         const tr = document.createElement('tr');
         tr.innerHTML = `
         <td>${contatos.nome}</td>
+        <td>${formatarCpf(contatos.cpf)}</td>
         <td>${contatos.email}</td>
         <td>${formatarTelefone(contatos.telefone)}</td>
+        <td>${contatos.cidade}</td>
         <td>${formatarData(contatos.data_nascimento)}</td>
         `;
         lista.appendChild(tr);
@@ -34,14 +40,18 @@ const botao = document.getElementById('botao-salvar');
 function mostrarErros(erros){
     const campos = {
         nome: document.getElementById('erro-nome'),
+        cpf: document.getElementById('erro-cpf'),
         email: document.getElementById('erro-email'),
         telefone: document.getElementById('erro-tel'),
+        cidade: document.getElementById('erro-cidade'),
         data_nascimento: document.getElementById('erro-data')
     }
     const camposInput ={
         nome: document.getElementById('nome'),
+        cpf: document.getElementById('cpf'),
         email: document.getElementById('email'),
         telefone: document.getElementById('telefone'),
+        cidade: document.getElementById('cidade'),
         data_nascimento: document.getElementById('data_nascimento')
     }
 
@@ -65,8 +75,10 @@ form.addEventListener('submit', async (evento) => {
     try{
         const dados = {
             nome: document.getElementById('nome').value,
+            cpf: document.getElementById('cpf').value,
             email: document.getElementById('email').value,
             telefone: document.getElementById('telefone').value,
+            cidade: document.getElementById('cidade').value,
             data_nascimento: document.getElementById('data_nascimento').value
         }
         botao.disabled = true;

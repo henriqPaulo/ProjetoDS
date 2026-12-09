@@ -10,8 +10,29 @@ function validarContato(body){
     const nome = typeof entrada?.nome === 'string' ? entrada.nome.trim() : ''
     const email = typeof entrada?.email === 'string' ? entrada.email.trim().toLowerCase() : ''
     const telefone = typeof entrada?.telefone === 'string' ? entrada.telefone.trim().replace(/[^0-9]/g, '') : ''
-    
+    const cidade = typeof entrada?.cidade === 'string' ? entrada.cidade.trim() : ''
+    const cpf = typeof entrada?.cpf === 'string' ? entrada.cpf.trim() : ''
 
+    const validarCpf = (cpf) => {
+        const reg = /^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$/
+        return reg.test(cpf)
+    }
+
+    if(!cpf){
+        erros.cpf = 'CPF obrigatório'
+    }else if(!validarCpf(cpf)){
+        erros.cpf = 'Formato incorreto'
+    }else{
+        dados.cpf = cpf
+    }
+
+    if(!cidade){
+        erros.cidade = 'Cidade obrigatório'
+    }else if(cidade.length > 120){
+        erros.cidade = 'Nome muito longo'
+    }else{
+        dados.cidade = cidade
+    }
 
     function validarData(){
         const data_nascimento = typeof entrada?.data_nascimento === 'string' ? entrada.data_nascimento.trim() : ''

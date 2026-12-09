@@ -21,6 +21,12 @@
             </div>
 
             <div class="campo">
+                <label for="nome">CPF</label>
+                <input type="text" name="cpf" id="cpf" class="input">
+                <small class="erro" id="erro-cpf"></small>
+            </div>
+
+            <div class="campo">
                 <label for="nome">E-mail</label>
                 <input type="email" name="email" id="email" class="input">
                 <small class="erro" id="erro-email"></small>
@@ -30,6 +36,12 @@
                 <label for="nome">Telefone</label>
                 <input type="text" name="tel" id="telefone" class="input">
                 <small class="erro" id="erro-tel"></small>
+            </div>
+
+            <div class="campo">
+                <label for="nome">Cidade</label>
+                <input type="text" name="cidade" id="cidade" class="input">
+                <small class="erro" id="erro-cidade"></small>
             </div>
 
             <div class="campo">
@@ -46,8 +58,10 @@
             <thead>
                 <tr>
                     <th scope="col">Nome</th>
+                    <th scope="col">CPF</th>
                     <th scope="col">E-mail</th>
                     <th scope="col">Telefone</th>
+                    <th scope="col">Cidade</th>
                     <th scope="col">Data de nascimento</th>
                 </tr>
             </thead>
