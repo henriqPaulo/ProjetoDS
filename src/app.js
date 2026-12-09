@@ -1,6 +1,5 @@
 const express = require('express')
 const app = express()
-const db = require('../src/db')
 app.use(express.json())
 
 app.get('/api/saude', (req, res) => {

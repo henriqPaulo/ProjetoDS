@@ -38,6 +38,13 @@ p{
     align-items: center;
     margin: 5em;
 }
+.pesquisa{
+    width: 10cm;
+    height: 50px;
+    border-radius: 10px;
+    border: 1px solid rgb(20, 220, 53);
+    margin-bottom: 2em;
+}
 
 #form-contatos{
     width: fit-content;

@@ -6,7 +6,6 @@ function validarContato(body){
     const dados = {}
     
     const entrada = body && typeof body === 'object' ? body : {}
-
     const nome = typeof entrada?.nome === 'string' ? entrada.nome.trim() : ''
     const email = typeof entrada?.email === 'string' ? entrada.email.trim().toLowerCase() : ''
     const telefone = typeof entrada?.telefone === 'string' ? entrada.telefone.trim().replace(/[^0-9]/g, '') : ''

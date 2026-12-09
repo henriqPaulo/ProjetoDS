@@ -10,13 +10,12 @@ let server;
 let base;
 
 test.before(async () => {
-  await new Promise((ok) => { server = app.listen(0, ok); }); // porta 0 = qualquer livre
+  await new Promise((ok) => { server = app.listen(0, ok); });
   base = `http://localhost:${server.address().port}`;
 });
 
 test.after(() => server.close());
 
-// função auxiliar para não repetir código
 const post = (body) =>
 fetch(`${base}/api/contatos`, {
   method: 'POST',
@@ -27,8 +26,10 @@ fetch(`${base}/api/contatos`, {
 test('Cadastra contato válido (201)', async () =>{
   const r = await post({
     nome: 'Fulano',
+    cpf: '03848796244',
     email: 'exemplo1@gmail.com',
     telefone: '96981253838',
+    cidade: 'Vitoria',
     data_nascimento: '2007-03-18'
   });
   assert.strictEqual(r.status, 201);
@@ -37,8 +38,10 @@ test('Cadastra contato válido (201)', async () =>{
 test('Telefone com máscara é salvo só com dígitos', async () =>{
   const r = await post({
     nome: 'Fulano',
+    cpf: '03848796244',
     email: 'exemplo2@gmail.com',
     telefone: '(96) 981253838',
+    cidade: 'Vitoria',
     data_nascimento: '2007-03-18'
   })
   assert.deepStrictEqual(r.status, 201)
@@ -47,8 +50,10 @@ test('Telefone com máscara é salvo só com dígitos', async () =>{
 test('Email repetido', async () => {
   const r = await post({
     nome: 'Fulano',
+    cpf: '03848796244',
     email: 'exemplo2@gmail.com',
     telefone: '(96) 981253838',
+    cidade: 'Vitoria',
     data_nascimento: '2007-03-18'
   })
   const body = await r.json()
@@ -60,8 +65,10 @@ test('Email repetido', async () => {
 test('Corpo vazio', async () => {
   const r = await post({
     nome: '',
+    cpf: '03848796244',
     email: 'teste1@gmail.com',
     telefone: '1234567890',
+    cidade: 'Vitoria',
     data_nascimento: '2012-03-18'
   })
 
@@ -71,8 +78,10 @@ test('Corpo vazio', async () => {
 test('Nome curto', async () => {
   const r = await post({
     nome: 'Pa',
+    cpf: '03848796244',
     email: 'testeNovo@gmail.com',
     telefone: '27992481114',
+    cidade: 'Vitoria',
     data_nascimento: '2020-02-18'
   })
   const body = await r.json()
@@ -84,8 +93,10 @@ test('Nome curto', async () => {
 test('email inválido', async () => {
   const r = await post({
     nome: 'teste',
+    cpf: '03848796244',
     email: 'testegmail.com',
     telefone: '278888888',
+    cidade: 'Vitoria',
     data_nascimento: '2001-12-10'
   })
   const body = await r.json()
@@ -97,8 +108,10 @@ test('email inválido', async () => {
 test('telefone inválido', async () => {
   const r = await post({
     nome: 'teste',
+    cpf: '03848796244',
     email: 'teste2@gmail.com',
     telefone: '27888',
+    cidade: 'Vitoria',
     data_nascimento: '2001-12-10'
   })
   const body = await r.json()
@@ -110,8 +123,10 @@ test('telefone inválido', async () => {
 test('data inexistente', async () => {
   const r = await post({
     nome: 'teste erro',
+    cpf: '03848796244',
     email: 'testeErro@gmail.com',
     telefone: '96981253838',
+    cidade: 'Vitoria',
     data_nascimento: '2024-02-31'
   })
 
@@ -121,8 +136,10 @@ test('data inexistente', async () => {
 test('data no futuro', async () => {
   const r = await post({
     nome: 'teste erro data',
+    cpf: '03848796244',
     email: 'testeN@gmail.com',
     telefone: '96981253838',
+    cidade: 'Vitoria',
     data_nascimento: '2028-07-12'
   })
 

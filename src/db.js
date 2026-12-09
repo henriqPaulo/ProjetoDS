@@ -1,11 +1,9 @@
 const {DatabaseSync} = require('node:sqlite')
 const path = require('node:path')
 
-// Database para testes
-// const arquivo = process.env.DB_FILE || path.join(__dirname, '..', 'database.sqlite');
-// const db = new DatabaseSync(arquivo);
-
-const db = new DatabaseSync(path.join(__dirname, '..', 'database.sqlite'))
+// process.env.DB_FILE para os testes serem feitos na memória
+const arquivo = process.env.DB_FILE || path.join(__dirname, '..', 'database.sqlite');
+const db = new DatabaseSync(arquivo);
 
 db.exec(`
         Create table if not exists contatos (
