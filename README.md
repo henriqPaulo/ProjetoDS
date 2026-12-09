@@ -4,8 +4,7 @@ Este projeto se trata de uma página de registro de contatos, sendo que cada cam
 
 # Como instalar e rodar
 
-Para a instalação primeiro é necessário clonar o projeto com `git clone https://github.com/henriqPaulo/ProjetoDS.git`, com o projeto aberto no VS Code abra o terminal (Ctrl + J) e digite `npm run start` para rodar o servidor.
-O servidor está aberto em localhost:3333.
+Para a instalação primeiro é necessário clonar o projeto com `git clone https://github.com/henriqPaulo/ProjetoDS.git`, com o projeto aberto no VS Code abra o terminal (Ctrl + J) e digite `npm run start` para rodar o servidor. Vá para o navegador e abra localhost:3333.
 
 # Como rodar os testes
 
