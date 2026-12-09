@@ -109,3 +109,11 @@ form.addEventListener('submit', async (evento) => {
         botao.textContent = 'Salvar';
     }
 })
+
+
+
+const barraPesquisa = document.getElementById('barraPesquisa')
+barraPesquisa.addEventListener('keyup', (e) => {
+    const pesquisar = carregarContatos.filter(i => i.title.toLowerCase().includes(e.target.value.toLowerCase()))
+    carregarContatos(pesquisar)
+})

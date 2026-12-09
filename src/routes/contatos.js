@@ -33,8 +33,6 @@ router.post('/', (req, res) => {
 })
 
 router.get('/', (req, res) => {
-    
-
     const contatos = db.prepare('SELECT nome, cpf, email, telefone, cidade, data_nascimento FROM contatos ORDER BY nome').all()
     res.json(contatos)
 })

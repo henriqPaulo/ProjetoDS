@@ -41,9 +41,11 @@ p{
 .pesquisa{
     width: 10cm;
     height: 50px;
-    border-radius: 10px;
-    border: 1px solid rgb(20, 220, 53);
     margin-bottom: 2em;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
 
 #form-contatos{
