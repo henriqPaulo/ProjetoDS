@@ -1,6 +1,6 @@
 # O que é o projeto
 
-Este projeto se trata de uma página de registro de contatos, sendo que cada campo é 
+Este projeto se trata de uma página de registro de contatos, sendo que cada campo é validado com suas respectivas regras. Além disso, o projeto mostra a ligação entre front, back e banco.
 
 # Como instalar e rodar
 
@@ -9,7 +9,7 @@ O servidor está aberto em localhost:3333.
 
 # Como rodar os testes
 
-
+Para rodar os testes basta abrir o terminal (Ctrl + J) e rodar o comando `node --test`
 
 # Descrição das duas rotas (método, URL, corpo, respostas e status)
 
@@ -33,15 +33,22 @@ Esta rota utiliza o método `GET` para listar os contatos cadastrados com sucess
 
 # Tabela de regras de validação
 
-||
-|-|
-||
+|Campo|Regra de validação|
+|-|-|
+|Telefone|Precisa conter 10 ~ 11 dígitos|
+|Nome|Precisa conter mais de 2 caracteres|
+|E-mail|Padrão regex com @ e .|
+|Data de nascimento|Não pode ser inferior a 1900 nem maior que o ano atual|
+|CPF|Padrão de 11 dígitos com ou sem . e -|
+|Cidade|Precisa ter menos que 120 caracteres|
 
 # O que você aprendeu e o que foi mais difícil
 
 ## O que aprendi
 
-
+Aprendi a utilizar o git e o github para fazer o controle de versões do projeto, a como subir um servidor web, como fazer a conexão entre front-end, back-end e banco de dados.
+Além de fazer a validação correta dos dados, impedindo que dados fora de formatação sejam inseridos no banco ou comandos sql (sql injection). E também como fazer o botão de submit enviar os dados
+digitados para a validação e posteriormente rota de inserção de dados.
 
 ## O que foi mais difícil
 
