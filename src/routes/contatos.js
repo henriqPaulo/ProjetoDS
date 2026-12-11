@@ -1,7 +1,6 @@
 const express = require('express')
 const db = require('../db')
 const router = express.Router()
-require('../db')
 const {validarContato} = require('../validators')
 
 router.post('/', (req, res) => {

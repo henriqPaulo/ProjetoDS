@@ -12,14 +12,14 @@ function formatarData(data) {
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
 
-function formatarCpf(cpf){
+function formatarCpf(cpf) {
     return cpf.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4')
 }
 
 async function carregarContatos() {
     const response = await fetch('/api/contatos');
     const contatos = await response.json();
-    
+
     lista.textContent = '';
     contatos.forEach(contatos => {
         const tr = document.createElement('tr');
@@ -32,12 +32,59 @@ async function carregarContatos() {
         <td>${formatarData(contatos.data_nascimento)}</td>
         `;
         lista.appendChild(tr);
-    })        
+    })
 }
 
+function populateList(){
+    const data = Array.from({ length: contatos })
+        .map
+}
+
+input.addEventListener('input', () => {
+    carregarElementos()
+})
+
+// const list = document.getElementById('list')
+// let timer = null
+// let controller = null
+
+// input.addEventListener('input', () => {
+//     clearTimeout(timer)
+//     timer = setTimeout(async () => {
+//         controller?.abort()
+//         controller = new AbortController()
+
+//         try {
+//             const res = await fetch(`/api/contatos?busca=${encodeURIComponent(q)}`, {
+//                 signal: controller.signal
+//             })
+//             const contatos = await res.json()
+
+//             contatos.forEach(contatos => {
+//                 const tr = document.createElement('tr');
+//                 tr.innerHTML = `
+//                     <td>${contatos.nome}</td>
+//                     <td>${formatarCpf(contatos.cpf)}</td>
+//                     <td>${contatos.email}</td>
+//                     <td>${formatarTelefone(contatos.telefone)}</td>
+//                     <td>${contatos.cidade}</td>
+//                     <td>${formatarData(contatos.data_nascimento)}</td>
+//                 `;
+//                 list.appendChild(tr);
+//             })
+
+//         } catch (err) {
+//             if (err.nome !== "AbortError")
+//                 console.error(err)
+//         }
+//     }, 300)
+// })
+
 carregarContatos();
+
 const botao = document.getElementById('botao-salvar');
-function mostrarErros(erros){
+
+function mostrarErros(erros) {
     const campos = {
         nome: document.getElementById('erro-nome'),
         cpf: document.getElementById('erro-cpf'),
@@ -46,7 +93,7 @@ function mostrarErros(erros){
         cidade: document.getElementById('erro-cidade'),
         data_nascimento: document.getElementById('erro-data')
     }
-    const camposInput ={
+    const camposInput = {
         nome: document.getElementById('nome'),
         cpf: document.getElementById('cpf'),
         email: document.getElementById('email'),
@@ -55,24 +102,24 @@ function mostrarErros(erros){
         data_nascimento: document.getElementById('data_nascimento')
     }
 
-    for(const [key, campo] of Object.entries(camposInput)){
-        if(erros[key]){
+    for (const [key, campo] of Object.entries(camposInput)) {
+        if (erros[key]) {
             campos[key].textContent = erros[key];
             campo.classList.add('invalido');
-        }else{
+        } else {
             campo.classList.remove('invalido');
             campos[key].textContent = '';
         }
     }
 }
-function limparErros(){
+function limparErros() {
     mostrarErros({})
 }
 
 const form = document.getElementById('form-contatos')
 form.addEventListener('submit', async (evento) => {
     evento.preventDefault();
-    try{
+    try {
         const dados = {
             nome: document.getElementById('nome').value,
             cpf: document.getElementById('cpf').value,
@@ -84,13 +131,15 @@ form.addEventListener('submit', async (evento) => {
         botao.disabled = true;
         botao.textContent = 'Salvando...';
         limparErros();
-    
+
         const response = await fetch('/api/contatos', {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(dados)
         });
+
         const resultado = await response.json()
+
         if (response.ok) {
             form.reset();
             document.getElementById('mensagem').textContent = 'Sucesso ao salvar contato!';
@@ -102,18 +151,10 @@ form.addEventListener('submit', async (evento) => {
             document.getElementById('mensagem').className = 'mensagem falha';
             mostrarErros(resultado.erros);
         }
-    }catch(erro){
+    } catch (erro) {
         console.error(erro);
-    }finally{
+    } finally {
         botao.disabled = false;
         botao.textContent = 'Salvar';
     }
-})
-
-
-
-const barraPesquisa = document.getElementById('barraPesquisa')
-barraPesquisa.addEventListener('keyup', (e) => {
-    const pesquisar = carregarContatos.filter(i => i.title.toLowerCase().includes(e.target.value.toLowerCase()))
-    carregarContatos(pesquisar)
 })
