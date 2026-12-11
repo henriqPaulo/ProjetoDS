@@ -40,6 +40,69 @@ function populateList(){
         .map
 }
 
+const html = {
+    get(element){
+        document.querySelector(element)
+    }
+}
+
+let perPage = 5
+const state = {
+    page: 1,
+    perPage,
+    totalPage: Math.ceil(data.length / perPage)
+}
+
+const controls = {
+    next(){
+        state.page++
+
+        const lastPage = state.page > state.totalPage
+        if(lastPage){
+            state.page--
+        }
+    },
+    prev(){
+        state.page--
+
+        if(state.page < 1){
+            state.page++
+        }
+    },
+    goTo(page){
+        state.page = page
+
+        if(page > state.totalPage){
+            state.page = state.totalPage
+        }
+        if(page < 1){
+            page = 1
+        }
+    },
+    createListeners(){
+        html.get('.primeiro').addEventListener('click', () => {
+            controls.goTo(1)
+            update()
+        })
+        html.get('.prev').addEventListener('click', () => {
+            controls.prev()
+            update()
+        })
+        html.get('.next').addEventListener('click', () => {
+            controls.next()
+            update()
+        })
+        html.get('.last').addEventListener('click', () => {
+            controls.lastPage()
+            update()
+        })
+    }
+}
+
+function update() {
+
+}
+
 input.addEventListener('input', () => {
     carregarElementos()
 })
