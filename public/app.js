@@ -48,18 +48,18 @@ async function carregarContatos() {
         tr.innerHTML = `<td colspan="7" style="text-align: center;">Nenhum contato encontrado.</td>`;
         lista.appendChild(tr);
     } else {
-        contatos.forEach(contato => {
+        contatos.forEach(contatos => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td>${contato.nome}</td>
-                <td>${formatarCpf(contato.cpf)}</td>
-                <td>${contato.email}</td>
-                <td>${formatarTelefone(contato.telefone)}</td>
-                <td>${contato.cidade}</td>
-                <td>${formatarData(contato.data_nascimento)}</td>
+                <td>${contatos.nome}</td>
+                <td>${formatarCpf(contatos.cpf)}</td>
+                <td>${contatos.email}</td>
+                <td>${formatarTelefone(contatos.telefone)}</td>
+                <td>${contatos.cidade}</td>
+                <td>${formatarData(contatos.data_nascimento)}</td>
                 <td>
-                    <button type="button" class="btn-editar" data-id="${contato.id}">Editar</button>
-                    <button type="button" class="btn-excluir" data-id="${contato.id}">Excluir</button>
+                    <button type="button" class="btn-editar" data-id="${contatos.id}">Editar</button>
+                    <button type="button" class="btn-excluir" data-id="${contatos.id}">Excluir</button>
                 </td>
             `;
             lista.appendChild(tr);
@@ -158,11 +158,13 @@ function mostrarErros(erros = {}) {
 
     for (const [key, campo] of Object.entries(camposInput)) {
         if (erros[key]) {
-            campos[key].textContent = erros[key];
+            campos[key].textContent = erros[key] || '';
             campo.classList.add('invalido');
         } else {
             campo.classList.remove('invalido');
-            campos[key].textContent = '';
+            if(campos[key]){
+                campos[key].textContent = erros[key] || '';
+            }
         }
     }
 }

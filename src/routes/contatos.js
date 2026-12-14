@@ -30,6 +30,32 @@ router.post('/', (req, res) => {
     
 })
 
+router.put('/:id', (req, res) => {
+    const {id} = req.params
+
+    const existe = db.prepare('SELECT id FROM contatos WHERE id = ?').get(id)
+    if(!existe){
+        return res.status(404).json({mensagem: 'Contato não encontrado'})
+    }
+
+    const {erros, dados} = validarContato(req.body, id)
+    if(erros.email === 'Email já existe'){
+        return res.status(409).json({mensagem: 'Email já cadastrado', erros})
+    }
+    if(Object.keys(erros).length > 0){
+        return res.status(400).json({mensagem: 'Dados inválidos', erros})
+    }
+
+    const {nome, cpf, email, telefone, cidade, data_nascimento} = dados
+    db.prepare(
+        `UPDATE contatos
+        SET nome = ?, cpf = ?, email = ?, telefone = ?, cidade = ?, data_nascimento = ?
+        WHERE id = ?`
+    ).run(nome, cpf, email, telefone, cidade, data_nascimento, id)
+
+    res.json({id: Number(id), ...dados})
+})
+
 router.get('/', (req, res) => {
     const busca = (req.query.busca || '').trim()
     const pagina = Math.max(1, parseInt(req.query.pagina, 10) || 1)
@@ -65,32 +91,6 @@ router.delete('/:id', (req, res) => {
     }
 
     res.status(204).send()
-})
-
-router.put('/:id', (req, res) => {
-    const {id} = req.params
-
-    const existe = db.prepare('SELECT id FROM contatos WHERE id = ?').get(id)
-    if(!existe){
-        return res.status(404).json({mensagem: 'Contato não encontrado'})
-    }
-
-    const {erros, dados} = validarContato(req.body, id)
-    if(erros.email === 'Email já existe'){
-        return res.status(409).json({mensagem: 'Email já cadastrado', erros})
-    }
-    if(Object.keys(erros).length > 0){
-        return res.status(400).json({mensagem: 'Dados inválidos', erros})
-    }
-
-    const {nome, cpf, email, telefone, cidade, data_nascimento} = dados
-    db.prepare(
-        `UPDATE contatos
-        SET nome = ?, cpf =?, email = ?, telefone = ?, cidade = ?, data_nascimento = ?
-        WHERE id = ?`
-    ).run(nome, cpf, email, telefone, cidade, data_nascimento, id)
-
-    res.json({id: Number(id), ...dados})
 })
 
 module.exports = router

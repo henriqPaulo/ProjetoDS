@@ -47,6 +47,11 @@ p{
     justify-content: center;
     align-items: center;
 }
+.paginacao{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
 
 #form-contatos{
     width: fit-content;
