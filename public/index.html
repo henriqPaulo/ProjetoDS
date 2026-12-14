@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://img.icons8.com/?size=100&id=7695&format=png&color=000000">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contatos</title>
@@ -13,8 +12,11 @@
         <h1>CADASTRO</h1>
         <div class="obj"></div>
     </nav>
+
     <div class="container">
-        <form action="" method="get" class="form-contatos" id="form-contatos" novalidate>
+        <form class="form-contatos" id="form-contatos" novalidate>
+            <input type="hidden" id="contato-id">
+
             <div class="campo">
                 <label for="nome">Nome</label>
                 <input type="text" name="nome" id="nome" class="input">
@@ -22,25 +24,25 @@
             </div>
 
             <div class="campo">
-                <label for="nome">CPF</label>
+                <label for="cpf">CPF</label>
                 <input type="text" name="cpf" id="cpf" class="input">
                 <small class="erro" id="erro-cpf"></small>
             </div>
 
             <div class="campo">
-                <label for="nome">E-mail</label>
+                <label for="email">E-mail</label>
                 <input type="email" name="email" id="email" class="input">
                 <small class="erro" id="erro-email"></small>
             </div>
             
             <div class="campo">
-                <label for="nome">Telefone</label>
+                <label for="telefone">Telefone</label>
                 <input type="text" name="tel" id="telefone" class="input">
                 <small class="erro" id="erro-tel"></small>
             </div>
 
             <div class="campo">
-                <label for="nome">Cidade</label>
+                <label for="cidade">Cidade</label>
                 <input type="text" name="cidade" id="cidade" class="input">
                 <small class="erro" id="erro-cidade"></small>
             </div>
@@ -48,32 +50,19 @@
             <div class="campo">
                 <label for="data_nascimento">Data de nascimento</label>
                 <input type="date" name="data_nascimento" id="data_nascimento" class="input">
-                <small class="erro" id="erro-data"></small>
+                <small class="erro" id="erro-data_nascimento"></small>
             </div>
 
             <button type="submit" id="botao-salvar">Salvar</button>
+            <button type="button" id="botao-cancelar" style="display: none;">Cancelar edição</button>
             <p id="mensagem"></p>
         </form>
-        <div class="pesquisa">
-            <input type="text" class="input" id="barraPesquisa" placeholder="Pesquisar">
-            <div id="results">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Nome</th>
-                            <th scope="col">CPF</th>
-                            <th scope="col">E-mail</th>
-                            <th scope="col">Telefone</th>
-                            <th scope="col">Cidade</th>
-                            <th scope="col">Data de nascimento</th>
-                        </tr>
-                    </thead>
-                    <tbody id="list"></tbody>
-                </table>
-            </div>
-        </div>
 
         <div class="pagina">
+            <div class="pesquisa">
+                <input type="text" class="input" id="barraPesquisa" placeholder="Pesquisar">
+            </div>
+
             <div id="listaContatos">
                 <table>
                     <thead>
@@ -84,20 +73,21 @@
                             <th scope="col">Telefone</th>
                             <th scope="col">Cidade</th>
                             <th scope="col">Data de nascimento</th>
+                            <th scope="col">Ações</th>
                         </tr>
                     </thead>
                     <tbody id="lista"></tbody>
                 </table>
             </div>
-            <div class="primeiro"></div>
-            <div class="prev"></div>
-            <div class="num">
-                <div>1</div>
+
+            <div class="paginacao">
+                <button type="button" class="prev" id="btn-prev">Anterior</button>
+                <div class="num"><span id="pagina-atual">1</span></div>
+                <button type="button" class="next" id="btn-next">Próxima</button>
             </div>
-            <div class="next"></div>
-            <div class="last"></div>
         </div>
     </div>
+
     <script src="app.js"></script>
 </body>
 </html>

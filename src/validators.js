@@ -1,7 +1,7 @@
 const db = require('./db')
 require('./db')
 
-function validarContato(body){
+function validarContato(body, idIgnorar = null){
     const erros = {}
     const dados = {}
     
@@ -94,7 +94,10 @@ function validarContato(body){
     }else if(email.length > 150){
         erros.email = 'Email muito longo'
     }else{
-        const emailExiste = db.prepare('SELECT 1 FROM contatos WHERE email = ?').get(email)
+        const emailExiste = idIgnorar 
+        ? db.prepare('SELECT 1 FROM contatos WHERE email = ? AND id "= ?').get(emailLimpo, idIgnorar)
+        : db.prepare('SELECT 1 FROM contatos WHERE email = ?').get(emailLimpo)
+
         if(emailExiste){
             erros.email = 'Email já existe'
         }else{

@@ -1,6 +1,19 @@
 const lista = document.getElementById('lista');
+const form = document.getElementById('form-contatos');
+const botao = document.getElementById('botao-salvar');
+const botaoCancelar = document.getElementById('botao-cancelar');
+const inputId = document.getElementById('contato-id');
+const barraPesquisa = document.getElementById('barraPesquisa');
+const btnPrev = document.getElementById('btn-prev');
+const btnNext = document.getElementById('btn-next');
+const spanPagina = document.getElementById('pagina-atual');
+
+let paginaAtual = 1;
+let termoBusca = '';
+let contatosCarregados = [];
 
 function formatarTelefone(telefone) {
+    if (!telefone) return '';
     const ddd = telefone.slice(0, 2);
     const parte1 = telefone.slice(2, 7);
     const parte2 = telefone.slice(7, 11);
@@ -8,146 +21,124 @@ function formatarTelefone(telefone) {
 }
 
 function formatarData(data) {
+    if (!data) return '';
     const partes = data.split('-');
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
 
 function formatarCpf(cpf) {
-    return cpf.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4')
+    if (!cpf) return '';
+    return cpf.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
 }
 
 async function carregarContatos() {
-    const response = await fetch('/api/contatos');
+    const params = new URLSearchParams({
+        pagina: paginaAtual,
+        ...(termoBusca && { busca: termoBusca })
+    });
+
+    const response = await fetch(`/api/contatos?${params.toString()}`);
     const contatos = await response.json();
+    contatosCarregados = contatos;
 
     lista.textContent = '';
-    contatos.forEach(contatos => {
+
+    if (contatos.length === 0) {
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-        <td>${contatos.nome}</td>
-        <td>${formatarCpf(contatos.cpf)}</td>
-        <td>${contatos.email}</td>
-        <td>${formatarTelefone(contatos.telefone)}</td>
-        <td>${contatos.cidade}</td>
-        <td>${formatarData(contatos.data_nascimento)}</td>
-        `;
+        tr.innerHTML = `<td colspan="7" style="text-align: center;">Nenhum contato encontrado.</td>`;
         lista.appendChild(tr);
-    })
-}
-
-function populateList(){
-    const data = Array.from({ length: contatos })
-        .map
-}
-
-const html = {
-    get(element){
-        document.querySelector(element)
+    } else {
+        contatos.forEach(contato => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${contato.nome}</td>
+                <td>${formatarCpf(contato.cpf)}</td>
+                <td>${contato.email}</td>
+                <td>${formatarTelefone(contato.telefone)}</td>
+                <td>${contato.cidade}</td>
+                <td>${formatarData(contato.data_nascimento)}</td>
+                <td>
+                    <button type="button" class="btn-editar" data-id="${contato.id}">Editar</button>
+                    <button type="button" class="btn-excluir" data-id="${contato.id}">Excluir</button>
+                </td>
+            `;
+            lista.appendChild(tr);
+        });
     }
+    spanPagina.textContent = paginaAtual;
+    btnPrev.disabled = paginaAtual <= 1;
+    btnNext.disabled = contatos.length < 5;
 }
 
-let perPage = 5
-const state = {
-    page: 1,
-    perPage,
-    totalPage: Math.ceil(data.length / perPage)
-}
+barraPesquisa.addEventListener('input', () => {
+    termoBusca = barraPesquisa.value.trim();
+    paginaAtual = 1;
+    carregarContatos();
+});
 
-const controls = {
-    next(){
-        state.page++
-
-        const lastPage = state.page > state.totalPage
-        if(lastPage){
-            state.page--
-        }
-    },
-    prev(){
-        state.page--
-
-        if(state.page < 1){
-            state.page++
-        }
-    },
-    goTo(page){
-        state.page = page
-
-        if(page > state.totalPage){
-            state.page = state.totalPage
-        }
-        if(page < 1){
-            page = 1
-        }
-    },
-    createListeners(){
-        html.get('.primeiro').addEventListener('click', () => {
-            controls.goTo(1)
-            update()
-        })
-        html.get('.prev').addEventListener('click', () => {
-            controls.prev()
-            update()
-        })
-        html.get('.next').addEventListener('click', () => {
-            controls.next()
-            update()
-        })
-        html.get('.last').addEventListener('click', () => {
-            controls.lastPage()
-            update()
-        })
+btnPrev.addEventListener('click', () => {
+    if (paginaAtual > 1) {
+        paginaAtual--;
+        carregarContatos();
     }
+});
+
+btnNext.addEventListener('click', () => {
+    paginaAtual++;
+    carregarContatos();
+});
+
+lista.addEventListener('click', async (evento) => {
+    const id = evento.target.dataset.id;
+    if (!id) return;
+    if (evento.target.classList.contains('btn-excluir')) {
+        if (!confirm('Tem certeza que deseja excluir este contato?')) return;
+
+        try {
+            const response = await fetch(`/api/contatos/${id}`, { method: 'DELETE' });
+            if (response.ok) {
+                if (contatosCarregados.length === 1 && paginaAtual > 1) {
+                    paginaAtual--;
+                }
+                await carregarContatos();
+            } else {
+                alert('Erro ao excluir contato.');
+            }
+        } catch (erro) {
+            console.error(erro);
+        }
+    }
+
+    if (evento.target.classList.contains('btn-editar')) {
+        const contato = contatosCarregados.find(c => String(c.id) === String(id));
+        if (!contato) return;
+
+        inputId.value = contato.id;
+        document.getElementById('nome').value = contato.nome;
+        document.getElementById('cpf').value = contato.cpf;
+        document.getElementById('email').value = contato.email;
+        document.getElementById('telefone').value = contato.telefone;
+        document.getElementById('cidade').value = contato.cidade;
+        document.getElementById('data_nascimento').value = contato.data_nascimento;
+
+        botao.textContent = 'Atualizar';
+        botaoCancelar.style.display = 'inline-block';
+        limparErros();
+        form.scrollIntoView({ behavior: 'smooth' });
+    }
+});
+
+function sairModoEdicao() {
+    form.reset();
+    inputId.value = '';
+    botao.textContent = 'Salvar';
+    botaoCancelar.style.display = 'none';
+    limparErros();
 }
 
-function update() {
+botaoCancelar.addEventListener('click', sairModoEdicao);
 
-}
-
-input.addEventListener('input', () => {
-    carregarElementos()
-})
-
-// const list = document.getElementById('list')
-// let timer = null
-// let controller = null
-
-// input.addEventListener('input', () => {
-//     clearTimeout(timer)
-//     timer = setTimeout(async () => {
-//         controller?.abort()
-//         controller = new AbortController()
-
-//         try {
-//             const res = await fetch(`/api/contatos?busca=${encodeURIComponent(q)}`, {
-//                 signal: controller.signal
-//             })
-//             const contatos = await res.json()
-
-//             contatos.forEach(contatos => {
-//                 const tr = document.createElement('tr');
-//                 tr.innerHTML = `
-//                     <td>${contatos.nome}</td>
-//                     <td>${formatarCpf(contatos.cpf)}</td>
-//                     <td>${contatos.email}</td>
-//                     <td>${formatarTelefone(contatos.telefone)}</td>
-//                     <td>${contatos.cidade}</td>
-//                     <td>${formatarData(contatos.data_nascimento)}</td>
-//                 `;
-//                 list.appendChild(tr);
-//             })
-
-//         } catch (err) {
-//             if (err.nome !== "AbortError")
-//                 console.error(err)
-//         }
-//     }, 300)
-// })
-
-carregarContatos();
-
-const botao = document.getElementById('botao-salvar');
-
-function mostrarErros(erros) {
+function mostrarErros(erros = {}) {
     const campos = {
         nome: document.getElementById('erro-nome'),
         cpf: document.getElementById('erro-cpf'),
@@ -155,7 +146,7 @@ function mostrarErros(erros) {
         telefone: document.getElementById('erro-tel'),
         cidade: document.getElementById('erro-cidade'),
         data_nascimento: document.getElementById('erro-data')
-    }
+    };
     const camposInput = {
         nome: document.getElementById('nome'),
         cpf: document.getElementById('cpf'),
@@ -163,7 +154,7 @@ function mostrarErros(erros) {
         telefone: document.getElementById('telefone'),
         cidade: document.getElementById('cidade'),
         data_nascimento: document.getElementById('data_nascimento')
-    }
+    };
 
     for (const [key, campo] of Object.entries(camposInput)) {
         if (erros[key]) {
@@ -175,13 +166,16 @@ function mostrarErros(erros) {
         }
     }
 }
+
 function limparErros() {
-    mostrarErros({})
+    mostrarErros({});
 }
 
-const form = document.getElementById('form-contatos')
 form.addEventListener('submit', async (evento) => {
     evento.preventDefault();
+    const idEdicao = inputId.value;
+    const editando = Boolean(idEdicao);
+
     try {
         const dados = {
             nome: document.getElementById('nome').value,
@@ -190,27 +184,34 @@ form.addEventListener('submit', async (evento) => {
             telefone: document.getElementById('telefone').value,
             cidade: document.getElementById('cidade').value,
             data_nascimento: document.getElementById('data_nascimento').value
-        }
+        };
+
         botao.disabled = true;
-        botao.textContent = 'Salvando...';
+        botao.textContent = editando ? 'Atualizando...' : 'Salvando...';
         limparErros();
 
-        const response = await fetch('/api/contatos', {
-            method: 'POST',
+        const url = editando ? `/api/contatos/${idEdicao}` : '/api/contatos';
+        const method = editando ? 'PUT' : 'POST';
+
+        const response = await fetch(url, {
+            method,
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(dados)
         });
 
-        const resultado = await response.json()
+        const resultado = await response.json();
 
         if (response.ok) {
-            form.reset();
-            document.getElementById('mensagem').textContent = 'Sucesso ao salvar contato!';
+            sairModoEdicao();
+            document.getElementById('mensagem').textContent = editando
+                ? 'Contato atualizado com sucesso!'
+                : 'Sucesso ao salvar contato!';
             document.getElementById('mensagem').className = 'mensagem sucesso';
-            limparErros();
             await carregarContatos();
         } else {
-            document.getElementById('mensagem').textContent = 'Erro ao salvar contato';
+            document.getElementById('mensagem').textContent = editando
+                ? 'Erro ao atualizar contato'
+                : 'Erro ao salvar contato';
             document.getElementById('mensagem').className = 'mensagem falha';
             mostrarErros(resultado.erros);
         }
@@ -218,6 +219,8 @@ form.addEventListener('submit', async (evento) => {
         console.error(erro);
     } finally {
         botao.disabled = false;
-        botao.textContent = 'Salvar';
+        botao.textContent = inputId.value ? 'Atualizar' : 'Salvar';
     }
-})
+});
+
+carregarContatos();
