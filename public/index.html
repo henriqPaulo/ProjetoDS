@@ -7,11 +7,11 @@
     <title>Contatos</title>
 </head>
 <body class="bg-gray-100 flex flex-col items-center">
-    <nav class="flex flex-row justify-center border-b-emerald-600 border-b-2">
-        <h1 class="">CADASTRO</h1>
+    <nav class="flex flex-row justify-center border-b-emerald-600 border-b-2 h-10 items-center mb-10">
+        <h1 class="">FAÇA SEU CADASTRO</h1>
     </nav>
 
-    <div class="">
+    <div class="items-center justify-center">
         <div class="flex flex-col items-center w-fit">
             <form class="flex flex-col items-center w-fit" id="form-contatos" novalidate>
                 <input type="hidden" id="contato-id">
@@ -59,20 +59,20 @@
                 </div>
     
                 <button type="submit" id="botao-salvar" class="bg-linear-to-r from-sky-500 to-pink-500 w-65 mt-4 rounded-sm 
-                shadow-gray-400 shadow-sm text-white p-1 cursor-pointer">Salvar contato</button>
-                <button type="button" id="botao-cancelar" style="display: none;">Cancelar edição</button>
+                shadow-gray-400 shadow-sm text-white p-1 cursor-pointer hover:scale-120 transition">Salvar contato</button>
+                <button type="button" id="botao-cancelar" style="display: none;" class="hover:text-sky-400 text-slate-500">Cancelar edição</button>
                 <p id="mensagem"></p>
             </form>
     
             <div class="pagina flex flex-col justify-center">
-                <div class="pesquisa">
-                    <input type="text" class="barraPesquisa  border-solid border border-slate-400 w-full 
-                    px-5 py-2 rounded-3xl mt-4" 
-                    id="barraPesquisa" placeholder="Pesquisar">
+                <div class="pesquisa flex items-center justify-center">
+                    <input type="text" class="barraPesquisa  border-solid border border-slate-400 w-100 
+                    px-5 py-2 rounded-3xl mt-4 bg-white" 
+                    id="barraPesquisa" placeholder="Pesquisar...">
                 </div>
     
                 <div id="listaContatos" class="m-5">
-                    <table class="border-solid border border-slate-400 w-fit">
+                    <table class="border-solid border border-slate-400 w-fit bg-white">
                         <thead>
                             <tr class="w-fit">
                                 <th scope="col" class=" px-3 py-1">Nome</th>

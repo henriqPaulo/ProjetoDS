@@ -58,8 +58,8 @@ async function carregarContatos() {
                 <td class="px-5 py-2">${contatos.cidade}</td>
                 <td class="px-5 py-2">${formatarData(contatos.data_nascimento)}</td>
                 <td class="px-5 py-2">
-                    <button type="button" class="btn-editar" data-id="${contatos.id}">Editar</button>
-                    <button type="button" class="btn-excluir" data-id="${contatos.id}">Excluir</button>
+                    <button type="button" class="btn-editar hover:text-sky-400 transition-all" data-id="${contatos.id}">Editar</button>
+                    <button type="button" class="btn-excluir hover:text-sky-400 transition-all" data-id="${contatos.id}">Excluir</button>
                 </td>
             `;
             lista.appendChild(tr);
