@@ -51,13 +51,13 @@ async function carregarContatos() {
         contatos.forEach(contatos => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td>${contatos.nome}</td>
-                <td>${formatarCpf(contatos.cpf)}</td>
-                <td>${contatos.email}</td>
-                <td>${formatarTelefone(contatos.telefone)}</td>
-                <td>${contatos.cidade}</td>
-                <td>${formatarData(contatos.data_nascimento)}</td>
-                <td>
+                <td class="px-5 py-2">${contatos.nome}</td>
+                <td class="px-5 py-2">${formatarCpf(contatos.cpf)}</td>
+                <td class="px-5 py-2">${contatos.email}</td>
+                <td class="px-5 py-2">${formatarTelefone(contatos.telefone)}</td>
+                <td class="px-5 py-2">${contatos.cidade}</td>
+                <td class="px-5 py-2">${formatarData(contatos.data_nascimento)}</td>
+                <td class="px-5 py-2">
                     <button type="button" class="btn-editar" data-id="${contatos.id}">Editar</button>
                     <button type="button" class="btn-excluir" data-id="${contatos.id}">Excluir</button>
                 </td>
@@ -131,7 +131,7 @@ lista.addEventListener('click', async (evento) => {
 function sairModoEdicao() {
     form.reset();
     inputId.value = '';
-    botao.textContent = 'Salvar';
+    botao.textContent = 'Salvar contato';
     botaoCancelar.style.display = 'none';
     limparErros();
 }
@@ -221,7 +221,7 @@ form.addEventListener('submit', async (evento) => {
         console.error(erro);
     } finally {
         botao.disabled = false;
-        botao.textContent = inputId.value ? 'Atualizar' : 'Salvar';
+        botao.textContent = inputId.value ? 'Atualizar' : 'Salvar contato';
     }
 });
 

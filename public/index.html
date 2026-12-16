@@ -6,84 +6,93 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Contatos</title>
 </head>
-<body class="bg-black flex flex-col items-center">
+<body class="bg-gray-100 flex flex-col items-center">
     <nav class="flex flex-row justify-center border-b-emerald-600 border-b-2">
-        <div class="bg-amber-500 rounded-full w-5 h-5"></div>
-        <h1 class="text-amber-50">CADASTRO</h1>
-        <div class="bg-amber-500 rounded-full w-5 h-5"></div>
+        <h1 class="">CADASTRO</h1>
     </nav>
 
-    <div class="flex flex-col items-center w-fit">
-        <form class="flex flex-col items-center w-fit" id="form-contatos" novalidate>
-            <input type="hidden" id="contato-id">
-
-            <div class="w-fit h-fit flex flex-col justify-center">
-                <label for="nome" class="text-amber-50">Nome</label>
-                <input type="text" name="nome" id="nome" class="nome border border-solid border-white rounded-2xl">
-                <small class="erro" id="erro-nome"></small>
-            </div>
-
-            <div class="w-fit h-fit flex flex-col justify-center">
-                <label for="cpf" class="text-amber-50">CPF</label>
-                <input type="text" name="cpf" id="cpf" class="nome border border-solid border-white rounded-2xl">
-                <small class="erro" id="erro-cpf"></small>
-            </div>
-
-            <div class="w-fit h-fit flex flex-col justify-center">
-                <label for="email" class="text-amber-50">E-mail</label>
-                <input type="email" name="email" id="email" class="email border border-solid border-white rounded-2xl">
-                <small class="erro" id="erro-email"></small>
-            </div>
-            
-            <div class="w-fit h-fit flex flex-col justify-center">
-                <label for="telefone" class="text-amber-50">Telefone</label>
-                <input type="text" name="tel" id="telefone" class="tel border border-solid border-white rounded-2xl">
-                <small class="erro" id="erro-tel"></small>
-            </div>
-
-            <div class="w-fit h-fit flex flex-col justify-center">
-                <label for="cidade" class="text-amber-50">Cidade</label>
-                <input type="text" name="cidade" id="cidade" class="cidade border border-solid border-white rounded-2xl">
-                <small class="erro" id="erro-cidade"></small>
-            </div>
-
-            <div class="w-fit h-fit flex flex-col justify-center">
-                <label for="data_nascimento" class="text-amber-50">Data de nascimento</label>
-                <input type="date" name="data_nascimento" id="data_nascimento" class="data_nascimento border border-solid border-white rounded-2xl">
-                <small class="text-red-500" id="erro-data"></small>
-            </div>
-
-            <button type="submit" id="botao-salvar" class="botao-salvar text-amber-50 border-solid border w-46">Salvar</button>
-            <button type="button" id="botao-cancelar" style="display: none;">Cancelar edição</button>
-            <p id="mensagem"></p>
-        </form>
-
-        <div class="pagina flex flex-col justify-center">
-            <div class="pesquisa">
-                <input type="text" class="" id="barraPesquisa" placeholder="Pesquisar">
-            </div>
-
-            <div id="listaContatos" class="m-5">
-                <table class="border-solid border border-cyan-50">
-                    <thead>
-                        <tr>
-                            <th scope="col" class="text-amber-50">Nome</th>
-                            <th scope="col" class="text-amber-50">CPF</th>
-                            <th scope="col" class="text-amber-50">E-mail</th>
-                            <th scope="col" class="text-amber-50">Telefone</th>
-                            <th scope="col" class="text-amber-50">Cidade</th>
-                            <th scope="col" class="text-amber-50">Data de nascimento</th>
-                            <th scope="col" class="text-amber-50">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="lista"></tbody>
-                </table>
-            </div>
-
-            <div class="paginacao flex flex-row justify-center gap-4">
-                <button type="button" class="text-amber-50" id="btn-prev">Anterior</button>
-                <div class="text-amber-50"><span id="pagina-atual">1</span></div>
-                <button type="button" class="text-amber-50" id="btn-next">Próxima</button>
+    <div class="">
+        <div class="flex flex-col items-center w-fit">
+            <form class="flex flex-col items-center w-fit" id="form-contatos" novalidate>
+                <input type="hidden" id="contato-id">
+    
+                <div class="w-fit h-fit flex flex-col justify-center">
+                    <label for="nome" class="">Nome</label>
+                    <input placeholder="Seu nome completo" type="text" name="nome" id="nome" class="bg-white border border-solid 
+                    border-gray-300 rounded-md w-65 p-1">
+                    <small class="text-red-500" id="erro-nome"></small>
+                </div>
+    
+                <div class="w-fit h-fit flex flex-col justify-center">
+                    <label for="cpf" class="">CPF</label>
+                    <input placeholder="Seu CPF" type="text" name="cpf" id="cpf" class="bg-white border border-solid 
+                    border-gray-300 rounded-md w-65 p-1">
+                    <small class="text-red-500" id="erro-cpf"></small>
+                </div>
+    
+                <div class="w-fit h-fit flex flex-col justify-center">
+                    <label for="email" class="">E-mail</label>
+                    <input placeholder="seu@gmail.com" type="email" name="email" id="email" class="bg-white border border-solid 
+                    border-gray-300 rounded-md w-65 p-1">
+                    <small class="text-red-500" id="erro-email"></small>
+                </div>
+                
+                <div class="w-fit h-fit flex flex-col justify-center">
+                    <label for="telefone" class="">Telefone</label>
+                    <input placeholder="Seu telefone" type="text" name="tel" id="telefone" class="bg-white border border-solid 
+                    border-gray-300 rounded-md w-65 p-1">
+                    <small class="text-red-500" id="erro-tel"></small>
+                </div>
+    
+                <div class="w-fit h-fit flex flex-col justify-center">
+                    <label for="cidade" class="">Cidade</label>
+                    <input placeholder="Sua cidade" type="text" name="cidade" id="cidade" class="bg-white border border-solid 
+                    border-gray-300 rounded-md w-65 p-1">
+                    <small class="text-red-500" id="erro-cidade"></small>
+                </div>
+    
+                <div class="w-fit h-fit flex flex-col justify-center">
+                    <label for="data_nascimento" class="">Data de nascimento</label>
+                    <input type="date" name="data_nascimento" id="data_nascimento" class="bg-white border border-solid 
+                    border-gray-300 rounded-md w-65 p-1">
+                    <small class="text-red-500" id="erro-data"></small>
+                </div>
+    
+                <button type="submit" id="botao-salvar" class="bg-linear-to-r from-sky-500 to-pink-500 w-65 mt-4 rounded-sm 
+                shadow-gray-400 shadow-sm text-white p-1 cursor-pointer">Salvar contato</button>
+                <button type="button" id="botao-cancelar" style="display: none;">Cancelar edição</button>
+                <p id="mensagem"></p>
+            </form>
+    
+            <div class="pagina flex flex-col justify-center">
+                <div class="pesquisa">
+                    <input type="text" class="barraPesquisa  border-solid border border-slate-400 w-full 
+                    px-5 py-2 rounded-3xl mt-4" 
+                    id="barraPesquisa" placeholder="Pesquisar">
+                </div>
+    
+                <div id="listaContatos" class="m-5">
+                    <table class="border-solid border border-slate-400 w-fit">
+                        <thead>
+                            <tr class="w-fit">
+                                <th scope="col" class=" px-3 py-1">Nome</th>
+                                <th scope="col" class=" px-3 py-1">CPF</th>
+                                <th scope="col" class=" px-3 py-1">E-mail</th>
+                                <th scope="col" class=" px-3 py-1">Telefone</th>
+                                <th scope="col" class=" px-3 py-1">Cidade</th>
+                                <th scope="col" class=" px-3 py-1">Data de nascimento</th>
+                                <th scope="col" class=" px-3 py-1">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista" class="text-center"></tbody>
+                    </table>
+                </div>
+    
+                <div class="paginacao flex flex-row justify-center gap-4">
+                    <button type="button" class="text-gray-400 cursor-pointer hover:text-sky-400 transition-all" id="btn-prev">Anterior</button>
+                    <div class=""><span id="pagina-atual">1</span></div>
+                    <button type="button" class="text-gray-400 cursor-pointer hover:text-sky-400 transition-all" id="btn-next">Próxima</button>
+                </div>
             </div>
         </div>
     </div>
