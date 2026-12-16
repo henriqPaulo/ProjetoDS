@@ -1,19 +1,24 @@
-const lista = document.getElementById('lista');
-const form = document.getElementById('form-contatos');
-const botao = document.getElementById('botao-salvar');
-const botaoCancelar = document.getElementById('botao-cancelar');
-const inputId = document.getElementById('contato-id');
-const barraPesquisa = document.getElementById('barraPesquisa');
-const btnPrev = document.getElementById('btn-prev');
-const btnNext = document.getElementById('btn-next');
-const spanPagina = document.getElementById('pagina-atual');
+const lista = document.getElementById('lista')
+const form = document.getElementById('form-contatos')
+const botao = document.getElementById('botao-salvar')
+const botaoCancelar = document.getElementById('botao-cancelar')
+const inputId = document.getElementById('contato-id')
+const barraPesquisa = document.getElementById('barraPesquisa')
+const btnPrev = document.getElementById('btn-prev')
+const btnNext = document.getElementById('btn-next')
+const spanPagina = document.getElementById('pagina-atual')
+const spanProxima = document.getElementById('prxPagina')
+const spanTotal = document.getElementById('totalPagina')
+const spanMin = document.getElementById('minPagina')
+const spanReg = document.getElementById('totalReg')
+const limite = 5
 
 let paginaAtual = 1;
 let termoBusca = '';
 let contatosCarregados = [];
 
 function formatarTelefone(telefone) {
-    if (!telefone) return '';
+    if (!telefone) return ''
     const ddd = telefone.slice(0, 2);
     const parte1 = telefone.slice(2, 7);
     const parte2 = telefone.slice(7, 11);
@@ -41,6 +46,9 @@ async function carregarContatos() {
     const contatos = await response.json();
     contatosCarregados = contatos;
 
+    const contatosCt = await fetch('/api/contatos/total')
+    const total = await contatosCt.json()
+
     lista.textContent = '';
 
     if (contatos.length === 0) {
@@ -65,7 +73,22 @@ async function carregarContatos() {
             lista.appendChild(tr);
         });
     }
+
+    let totalItens = total.length
+    let totalPaginas = Math.ceil(totalItens/limite)
+
+    if(paginaAtual === totalPaginas) spanProxima.textContent = ''
+    else spanProxima.textContent = paginaAtual + 1
+
+    if(paginaAtual != 1) spanMin.textContent = paginaAtual - 1
+    else spanMin.textContent = ''
+    
+    spanTotal.textContent = `Total de páginas: ${totalPaginas}`
+    spanReg.textContent = `Total de registros: ${totalItens}`
     spanPagina.textContent = paginaAtual;
+
+
+
     btnPrev.disabled = paginaAtual <= 1;
     btnNext.disabled = contatos.length < 5;
 }

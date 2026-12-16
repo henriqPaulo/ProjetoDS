@@ -6,10 +6,14 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Contatos</title>
 </head>
-<body class="bg-gray-100 flex flex-col items-center">
+<body class="bg-gray-100 flex flex-col items-center m-5">
     <nav class="flex flex-row justify-center border-b-emerald-600 border-b-2 h-10 items-center mb-10">
-        <h1 class="">FAÇA SEU CADASTRO</h1>
+        <h1 class="text-2xl">FAÇA SEU CADASTRO</h1>
     </nav>
+
+    <div>
+        
+    </div>
 
     <div class="items-center justify-center">
         <div class="flex flex-col items-center w-fit">
@@ -70,6 +74,11 @@
                     px-5 py-2 rounded-3xl mt-4 bg-white" 
                     id="barraPesquisa" placeholder="Pesquisar...">
                 </div>
+
+                <div class="flex justify-center items-center mt-6 gap-4">
+                    <span id="totalReg"></span>
+                    <span id="totalPagina"></span>
+                </div>
     
                 <div id="listaContatos" class="m-5">
                     <table class="border-solid border border-slate-400 w-fit bg-white">
@@ -90,7 +99,9 @@
     
                 <div class="paginacao flex flex-row justify-center gap-4">
                     <button type="button" class="text-gray-400 cursor-pointer hover:text-sky-400 transition-all" id="btn-prev">Anterior</button>
-                    <div class=""><span id="pagina-atual">1</span></div>
+                    <div><span id="minPagina"></span></div>
+                    <div><span id="pagina-atual">1</span></div>
+                    <div><span id="prxPagina"></span></div>
                     <button type="button" class="text-gray-400 cursor-pointer hover:text-sky-400 transition-all" id="btn-next">Próxima</button>
                 </div>
             </div>

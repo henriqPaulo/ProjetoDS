@@ -56,6 +56,15 @@ router.put('/:id', (req, res) => {
     res.json({id: Number(id), ...dados})
 })
 
+router.post('/', (req, res) => {
+    async function bulkInsert(conn, rows, batchSize = 500) {
+        for(const batch of chunk(rows, batchSize)){
+            const placeholders = batch.map(() => '(?, ?, ?, ?, ?, ?)').join(', ')
+            const values = batch.flatMap
+        }
+    }
+})
+
 router.get('/', (req, res) => {
     const busca = (req.query.busca || '').trim()
     const pagina = Math.max(1, parseInt(req.query.pagina, 10) || 1)
@@ -66,8 +75,8 @@ router.get('/', (req, res) => {
     const params = []
 
     if(busca){
-        sql += ' WHERE nome LIKE ? OR email LIKE ?'
-        params.push(`%${busca}%`, `%${busca}%`)
+        sql += ' WHERE nome LIKE ? OR cpf LIKE ? OR email LIKE ? OR telefone LIKE ? OR cidade LIKE ?'
+        params.push(`%${busca}%`, `%${busca}%`, `%${busca}%`, `%${busca}%`, `%${busca}%`)
     }
 
     sql += ' ORDER BY nome LIMIT ? OFFSET ?'
@@ -77,9 +86,10 @@ router.get('/', (req, res) => {
     res.json(contatos)
 })
 
-router.get('/', (req, res) => {
-    const contatos = db.prepare('SELECT nome, cpf, email, telefone, cidade, data_nascimento FROM contatos ORDER BY nome').all()
-    res.json(contatos)
+router.get('/total', (req, res) => {
+    const totalCt = 'SELECT id, nome, cpf, email, telefone, cidade, data_nascimento FROM contatos'
+    const total = db.prepare(totalCt).all()
+    res.json(total)
 })
 
 router.delete('/:id', (req, res) => {
