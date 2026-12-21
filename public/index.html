@@ -24,42 +24,42 @@
                         <div class="w-fit h-fit flex flex-col justify-center">
                             <label for="nome" class="">Nome</label>
                             <input placeholder="Seu nome completo" type="text" name="nome" id="nome" class="bg-white border border-solid 
-                            border-gray-300 rounded-md w-65 p-1">
+                            border-gray-300 rounded-md w-65 p-1" v-model="contatos.nome">
                             <small class="text-red-500" id="erro-nome"></small>
                         </div>
             
                         <div class="w-fit h-fit flex flex-col justify-center">
                             <label for="cpf" class="">CPF</label>
                             <input placeholder="Seu CPF" type="text" name="cpf" id="cpf" class="bg-white border border-solid 
-                            border-gray-300 rounded-md w-65 p-1">
+                            border-gray-300 rounded-md w-65 p-1" v-model="contatos.cpf">
                             <small class="text-red-500" id="erro-cpf"></small>
                         </div>
             
                         <div class="w-fit h-fit flex flex-col justify-center">
                             <label for="email" class="">E-mail</label>
                             <input placeholder="seu@gmail.com" type="email" name="email" id="email" class="bg-white border border-solid 
-                            border-gray-300 rounded-md w-65 p-1">
+                            border-gray-300 rounded-md w-65 p-1" v-model="contatos.email">
                             <small class="text-red-500" id="erro-email"></small>
                         </div>
                         
                         <div class="w-fit h-fit flex flex-col justify-center">
                             <label for="telefone" class="">Telefone</label>
                             <input placeholder="Seu telefone" type="text" name="tel" id="telefone" class="bg-white border border-solid 
-                            border-gray-300 rounded-md w-65 p-1">
+                            border-gray-300 rounded-md w-65 p-1" v-model="contatos.telefone">
                             <small class="text-red-500" id="erro-tel"></small>
                         </div>
             
                         <div class="w-fit h-fit flex flex-col justify-center">
                             <label for="cidade" class="">Cidade</label>
                             <input placeholder="Sua cidade" type="text" name="cidade" id="cidade" class="bg-white border border-solid 
-                            border-gray-300 rounded-md w-65 p-1">
+                            border-gray-300 rounded-md w-65 p-1" v-model="contatos.cidade">
                             <small class="text-red-500" id="erro-cidade"></small>
                         </div>
             
                         <div class="w-fit h-fit flex flex-col justify-center">
                             <label for="data_nascimento" class="">Data de nascimento</label>
                             <input type="date" name="data_nascimento" id="data_nascimento" class="bg-white border border-solid 
-                            border-gray-300 rounded-md w-65 p-1">
+                            border-gray-300 rounded-md w-65 p-1" v-model="contatos.data_nasc">
                             <small class="text-red-500" id="erro-data"></small>
                         </div>
             
@@ -116,7 +116,9 @@
         createApp({
             setup() {
               const lista = ref([])
-              const contatos = ref({ nome, cpf, email, telefone, cidade, data_nasc })
+              const contatos = ref({ id: '', nome: '', cpf: '', email: '', telefone: '', cidade: '', data_nasc: '' })
+
+              return { lista, contatos }
             }
         }).mount('#app')
     </script>
