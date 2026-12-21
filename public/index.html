@@ -111,11 +111,12 @@
     </div>
 
     <script>
-        const { createApp } = Vue
+        const { createApp, ref } = Vue
 
         createApp({
             setup() {
-                
+              const lista = ref([])
+              const contatos = ref({ nome, cpf, email, telefone, cidade, data_nasc })
             }
         }).mount('#app')
     </script>
