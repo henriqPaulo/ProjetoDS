@@ -1,7 +1,5 @@
 const {DatabaseSync} = require('node:sqlite')
 const path = require('node:path')
-
-// process.env.DB_FILE para os testes serem feitos na memória
 const arquivo = process.env.DB_FILE || path.join(__dirname, '..', 'database.sqlite');
 const db = new DatabaseSync(arquivo);
 

@@ -27,7 +27,6 @@ router.post('/', (req, res) => {
         console.error(erro)
         res.status(500).json({ mensagem: "Erro interno ao salvar o contato" })
     }
-
 })
 
 router.put('/:id', (req, res) => {
